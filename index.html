@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --heart-color:#ff4d6d;
+    --background-color:#ffd6dd;
+    --white:#fff;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:var(--background-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    flex-direction:column;
+}
+
+/* Nombre */
+.name-top{
+    position:absolute;
+    top:20px;
+    font-size:32px;
+    font-weight:700;
+    color:#d63384;
+}
+
+/* Sobre */
+.envelope{
+    width:320px;
+    height:200px;
+    background:#ff8fab;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:600;
+    color:white;
+    transition:0.6s;
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    clip-path:polygon(0 0, 50% 60%, 100% 0);
+}
+
+.envelope span{
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    display:none;
+    width:350px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    max-height:80vh;
+    overflow-y:auto;
+}
+
+.title{
+    font-weight:600;
+}
+
+.button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.yes{
+    background:var(--heart-color);
+    color:white;
+}
+
+.no{
+    background:white;
+    border:2px solid var(--heart-color);
+    color:var(--heart-color);
+    position:relative;
+}
+
+.poem{
+    margin-top:15px;
+    font-size:14px;
+    line-height:1.6;
+    color:#b03060;
+}
+
+.gallery img{
+    width:100%;
+    margin-top:10px;
+    border-radius:12px;
+}
+
+/* Burbujas */
+.bubble{
+    position:fixed;
+    bottom:-100px;
+    padding:15px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:14px;
+    color:white;
+    animation:floatUp 3.5s linear forwards, pastel 3.5s linear infinite;
+}
+
+@keyframes floatUp{
+    100%{transform:translateY(-110vh); opacity:0;}
+}
+
+@keyframes pastel{
+    0%{background:#ff9aa2;}
+    25%{background:#ffb7b2;}
+    50%{background:#ffdac1;}
+    75%{background:#e2f0cb;}
+    100%{background:#b5ead7;}
+}
+
+/* Lluvia */
+.heart{
+    position:fixed;
+    top:-10px;
+    animation:fall linear forwards;
+    color:#ff4d6d;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="name-top">Keni 💖</div>
+
+<div class="envelope" onclick="openLetter()">
+    <span>Haz clic para abrir la carta 💌</span>
+</div>
+
+<div class="card" id="card">
+    <h3 class="title">¿Te gustaría ser mi San Valentín?</h3>
+
+    <button class="button yes">SÍ</button>
+    <button class="button no">NO</button>
+
+    <audio controls loop style="margin-top:10px;">
+        <source src="canfallinginlove.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="poem">
+        Bajo la luz eterna de la luna,<br>
+        mi corazón por ti se acuna,<br>
+        porque Keni, dulce fortuna,<br>
+        iluminas mi vida como ninguna.<br><br>
+
+        Si el cielo brilla en la noche oportuna,<br>
+        es porque reflejas más que la luna,<br>
+        y aunque el destino cambie su ruta,<br>
+        mi amor por ti jamás se inmuta.<br><br>
+
+        Contigo todo es claridad,<br>
+        ternura pura y felicidad,<br>
+        porque mi mundo tiene plenitud,<br>
+        cuando tu sonrisa me da luz 💖.
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+</div>
+
+<script>
+function openLetter(){
+    document.querySelector('.envelope').style.display='none';
+    document.getElementById('card').style.display='block';
+}
+
+/* Galería automática */
+const gallery=document.getElementById('gallery');
+for(let i=1;i<=9;i++){
+    let img=document.createElement('img');
+    img.src="imagen"+i+".jpeg";
+    gallery.appendChild(img);
+}
+
+/* Botón NO huye */
+const noBtn=document.querySelector('.no');
+noBtn.addEventListener('mouseover',()=>{
+    noBtn.style.position='absolute';
+    noBtn.style.left=Math.random()*250+"px";
+    noBtn.style.top=Math.random()*300+"px";
+});
+
+/* Explosión corazones */
+document.querySelector('.yes').addEventListener('click',()=>{
+    for(let i=0;i<60;i++){
+        const heart=document.createElement("div");
+        heart.innerHTML="💖";
+        heart.style.position="fixed";
+        heart.style.left=window.innerWidth/2+"px";
+        heart.style.top=window.innerHeight/2+"px";
+        heart.style.fontSize=(Math.random()*30+20)+"px";
+        heart.style.transition="1s";
+        document.body.appendChild(heart);
+        setTimeout(()=>{
+            heart.style.left=Math.random()*window.innerWidth+"px";
+            heart.style.top=Math.random()*window.innerHeight+"px";
+            heart.style.opacity="0";
+        },10);
+        setTimeout(()=>heart.remove(),1000);
+    }
+});
+
+/* Lluvia */
+function rain(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(rain,300);
+
+/* Burbujas */
+const phrases=[
+"No sé qué hechizo tienes, pero me enciendes.",
+"Eres mi calma y mi deseo.",
+"Te elegiría mil veces.",
+"La luna brilla, pero tú más.",
+"Desde que llegaste, sonrío sin razón."
+];
+
+function bubble(){
+    const b=document.createElement("div");
+    b.className="bubble";
+    b.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+    b.style.left=Math.random()*80+"%";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),3500);
+}
+setInterval(bubble,3500);
+</script>
+
+</body>
+</html>
